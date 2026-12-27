@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Playable ads by Ahmet Enes Sür</title><style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f4f6fa;color:#1d2430;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header,main{max-width:1080px;margin:auto;padding:0 20px}header{padding-top:40px}h1{margin:0;font:400 clamp(28px,5vw,42px)/1.1 Rockwell,"Roboto Slab",Georgia,serif;color:#335384}
+header p{margin:10px 0 0;max-width:60ch}header a{color:#335384}h2{font-size:18px;margin:34px 0 12px;color:#335384}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.g a{display:block;color:inherit;text-decoration:none;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #d9dfe9}.g a:hover{border-color:#335384}
+a:focus-visible,button:focus-visible{outline:3px solid #5aa6d2;outline-offset:2px}
+.g img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}.g span{display:block;padding:10px 12px;font-weight:600}.g small{display:block;font-weight:400;color:#566176}
+footer{height:48px}
+#p{position:fixed;inset:0;height:100dvh;background:#14203a;display:none;flex-direction:column}#p.on{display:flex}
+#bar{display:flex;align-items:center;justify-content:space-between;color:#fff;padding:6px 12px;font-weight:600}
+button{font:inherit;color:#14203a;background:#fff;border:0;border-radius:8px;padding:8px 16px;min-height:40px;cursor:pointer}
+#f{flex:1;min-height:0;display:flex;justify-content:center;position:relative;color:#fff}#f i{position:absolute;top:45%;font-style:normal}
+iframe{border:0;background:transparent;height:100%;width:100%;position:relative}@media(min-width:700px){iframe{width:auto;aspect-ratio:9/16}#f{padding-bottom:12px}}
+</style></head><body><header><h1>Playable ads by Ahmet Enes Sür</h1><p>Pick a game and it starts right here. More about me on <a href="https://www.linkedin.com/in/ahmet-enes-s%C3%BCr/">LinkedIn</a>.</p></header>
+<main id="m"></main><footer></footer>
+<div id="p" role="dialog" aria-modal="true" aria-labelledby="t"><div id="bar"><span id="t"></span><button id="x">All games</button></div><div id="f"></div></div>
+<script>
+const G=[["Idle and arcade",[["laundry-rush","Laundry Rush"],["money-empire","Money Empire"],["yummy-restaurant","Yummy Restaurant"],["prison-breakout","Prison Breakout"],["carpet-care","Carpet Care"],["warland","Warland"]]],
+["Puzzle",[["meow-pop","Meow Pop"],["color-splash","Color Splash"],["flying-seats","Flying Seats"],["tubby-ducks","Tubby Ducks"],["smash-fest","Smash Fest"]]],
+["Prototype",[["mob-control","Mob Control","Voodoo technical case, opens on Luna","https://playground.lunalabs.io/preview/517909/716532/2e5428a80cd2209839de9f8c61b912de6de7d75af5163b929c8832944662afa4"]]]];
+const N={},$=i=>document.getElementById(i);let last;
+$("m").innerHTML=G.map(([h,l])=>`<h2>${h}</h2><div class="g">${l.map(([s,n,d,u])=>{if(!u)N[s]=n;return `<a href="${u||"#"+s}" ${u?'target="_blank" rel="noopener"':""}><img src="covers/${s}.jpg" alt="" loading="lazy"><span>${n}${d?`<small>${d}</small>`:""}</span></a>`}).join("")}</div>`).join("");
+function go(){const s=location.hash.slice(1),n=N[s];$("f").innerHTML="";$("p").classList.toggle("on",!!n);document.body.style.overflow=n?"hidden":"";$("m").inert=!!n;
+ if(n){last=s;$("t").textContent=n;$("f").innerHTML=`<i>Loading ${n}...</i><iframe title="${n}" src="games/${s}.html" allow="autoplay" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>`;$("x").focus()}
+ else if(last)document.querySelector(`a[href="#${last}"]`)?.focus()}
+$("x").onclick=()=>{history.pushState(null,"",location.pathname);go()};addEventListener("hashchange",go);addEventListener("popstate",go);addEventListener("keydown",e=>{if(e.key=="Escape"&&$("p").classList.contains("on"))$("x").click()});go();
+</script></body></html>
